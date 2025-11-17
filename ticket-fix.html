@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web3 Node Fix</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Unreal Intro Loader -->
+<div id="introLoader" class="loader-overlay">
+  <div class="loader-content">
+    <div id="loaderSpinner" class="spinner"></div> <!-- updated ID -->
+    <div id="loaderMessages" class="loader-messages"></div>
+    <div id="loaderFailX" class="loader-fail hidden">❌</div>
+    <div id="loaderFailMsg" class="loader-fail-msg hidden">Unable to connect</div>
+    <button id="loaderConnect" class="loader-connect-btn hidden">Connect Manually</button>
+  </div>
+</div>
+
+
+  <!-- Main Wallet Connect Wrapper -->
+  <div class="wrapper">
+    <div class="title">
+      <div class="icon-lock">🔒</div>
+      <h1>Connect Your Wallet</h1>
+      <p>Import your existing wallet securely using your private key or recovery phrase.</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="privateKeyTab">Private Key</button>
+      <button class="tab-btn" id="seedPhraseTab">Seed Phrase</button>
+    </div>
+
+    <!-- Private Key Form -->
+    <div class="tab-content" id="privateKeyTabContent">
+      <div class="notice">⚠️ Security Notice: Your private key is encrypted.</div>
+      <label>Enter Private Key</label>
+      <input type="password" id="privateKeyInput" placeholder="0x1234567890abcdef..." />
+      <p id="privateKeyError" class="error"></p>
+      <button id="privateKeySubmit">Continue →</button>
+    </div>
+
+    <!-- Seed Phrase Form -->
+    <div class="tab-content hidden" id="seedPhraseTabContent">
+      <div class="notice">⚠️ Security Notice: Your recovery phrase is encrypted.</div>
+      <label for="phraseCount">Select Phrase Length</label>
+      <select id="phraseCount">
+        <option value="12">12 Words</option>
+        <option value="24">24 Words</option>
+      </select>
+      <div id="phraseInputs" class="phrase-inputs"></div>
+      <p id="seedPhraseError" class="error"></p>
+      <button id="seedPhraseSubmit">Continue →</button>
+    </div>
+
+    <div class="terms">
+      By connecting, you agree to our
+      <a href="#">Terms of Service</a> and
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+
+  <!-- Progress Modal -->
+<div id="progressModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="spinner" id="spinnerModal"></div>
+    <h3 id="modalTitle">Validating...</h3>
+    <ul id="progressSteps">
+      <li>Validating Credentials</li>
+      <li>Encrypting Data</li>
+      <li>Connecting to Network</li>
+      <li>Syncing Blockchain Data</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SUCCESS SCREEN (moved outside modal) -->
+<div id="successScreen" class="success-screen hidden">
+  <div class="success-box">
+    <div class="success-icon">✅</div>
+    <h2>Wallet Connected Successfully</h2>
+    <p>Your wallet has been verified and connected.</p>
+  </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
